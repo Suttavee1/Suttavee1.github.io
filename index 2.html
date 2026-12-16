@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ทดสอบจอ 32x16</title>
+<style>
+body{font-family:-apple-system,sans-serif;background:#111;color:#eee;margin:0;padding:16px;max-width:480px;margin:auto}
+button,input{font-size:18px;box-sizing:border-box;width:100%;margin:6px 0}
+button{padding:14px;border:0;border-radius:10px;background:#2b6cff;color:#fff}
+button:disabled{background:#444}
+pre{background:#000;padding:10px;font-size:12px;white-space:pre-wrap;word-break:break-all;border-radius:8px}
+</style></head><body>
+<h2>ทดสอบจอ 32×16 (v2)</h2>
+<button id="con">1. เชื่อมต่อกล่อง</button>
+<button class="c" id="on" disabled>เปิดจอ</button>
+<button class="c" id="off" disabled>ปิดจอ</button>
+<label>ความสว่าง <span id="bv">50</span><input class="c" id="br" type="range" min="1" max="100" value="50" disabled></label>
+<button class="c" id="heart" disabled>ส่งหัวใจทดสอบ</button>
+<label>เลือก GIF ของคุณ (32×16)<input class="c" id="file" type="file" accept="image/gif" disabled></label>
+<pre id="log"></pre>
+<script>
+// Protocol taken from pypixelcolor (MIT License, (c) 2025 Lucas Balmes)
+const HEART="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";
+const uuid=s=>"0000"+s+"-0000-1000-8000-00805f9b34fb";
+// Bluefy may report short or upper-case UUIDs
+const norm=u=>{u=String(u).toLowerCase().replace(/^0x/,"");return u.length<=4?uuid(u.padStart(4,"0")):u.length===8?u+uuid("0000").slice(8):u;};
+const $=id=>document.getElementById(id);
+const log=m=>{$("log").textContent+=m+"\n"};
+const hex=a=>[...a].map(b=>b.toString(16).padStart(2,"0")).join(" ");
+let wr=null,ack=null,busy=false;
+
+function crc32(d){let c=0xFFFFFFFF;for(const b of d){c^=b;for(let i=0;i<8;i++)c=(c>>>1)^(0xEDB88320&-(c&1));}return (c^0xFFFFFFFF)>>>0;}
+const le=(n,len)=>Array.from({length:len},(_,i)=>(n>>>(8*i))&255);
+function gifWindows(data){
+  const out=[],crc=crc32(data);
+  for(let p=0;p<data.length;p+=12288){
+    const part=data.subarray(p,p+12288);
+    const head=[3,0,p?2:0,...le(data.length,4),...le(crc,4),2,0];
+    out.push(new Uint8Array([...le(2+head.length+part.length,2),...head,...part]));
+  }
+  return out;
+}
+function onNotify(e){
+  const d=e.target.value,v=new Uint8Array(d.buffer,d.byteOffset,d.byteLength);
+  log("กล่องตอบ: "+hex(v));
+  if(ack&&v[0]===5&&[0,1,3].includes(v[4])){ack();ack=null;}
+}
+async function send(msg){
+  let timer;
+  const wait=new Promise(res=>{ack=()=>res(true);});
+  for(let p=0;p<msg.length;p+=244){
+    const c=msg.slice(p,p+244);
+    if(wr.writeValueWithResponse)await wr.writeValueWithResponse(c);else await wr.writeValue(c);
+  }
+  const ok=await Promise.race([wait,new Promise(r=>{timer=setTimeout(()=>r(false),8000)})]);
+  clearTimeout(timer);
+  return ok;
+}
+async function run(name,msgs){
+  if(busy)return log("กำลังส่งอยู่ รอก่อน");
+  busy=true;
+  try{
+    for(let i=0;i<msgs.length;i++){
+      log(name+" ส่งชุด "+(i+1)+"/"+msgs.length+" ("+msgs[i].length+" ไบต์)");
+      if(!await send(msgs[i])){log("ส่งแล้ว แต่กล่องไม่ตอบใน 8 วินาที");return;}
+    }
+    log(name+" เสร็จ");
+  }catch(e){log("ผิดพลาด: "+e.message);}
+  finally{busy=false;}
+}
+function sendGif(data){
+  const s=String.fromCharCode(...data.subarray(0,3));
+  if(s!=="GIF")return log("ไฟล์นี้ไม่ใช่ GIF");
+  const w=data[6]|data[7]<<8,h=data[8]|data[9]<<8;
+  if(w!==32||h!==16)return log("ขนาดไฟล์ "+w+"x"+h+" ต้องเป็น 32x16");
+  run("GIF",gifWindows(data));
+}
+const enable=v=>document.querySelectorAll(".c").forEach(x=>x.disabled=!v);
+
+$("con").onclick=async()=>{
+  try{
+    if(!navigator.bluetooth)return log("เบราว์เซอร์นี้ต่อ Bluetooth ไม่ได้ ให้เปิดใน Bluefy");
+    const dev=await navigator.bluetooth.requestDevice({filters:[{namePrefix:"LED_BLE_"}],
+      optionalServices:[uuid("00fa"),uuid("fa00"),uuid("ae00"),uuid("ae30")]});
+    dev.addEventListener("gattserverdisconnected",()=>{enable(false);log("หลุดการเชื่อมต่อ");});
+    log("กำลังต่อ "+dev.name);
+    const srv=await dev.gatt.connect();
+    let nt=null;wr=null;const seen=[];
+    for(const s of await srv.getPrimaryServices()){
+      for(const c of await s.getCharacteristics()){
+        seen.push(s.uuid+"/"+c.uuid);
+        if(norm(c.uuid)===uuid("fa02"))wr=c;
+        if(norm(c.uuid)===uuid("fa03"))nt=c;
+      }
+    }
+    log("ช่องที่เจอ: "+seen.join(", "));
+    if(!wr||!nt)return log("ไม่เจอช่อง fa02/fa03 แคปหน้านี้ส่งมา");
+    nt.addEventListener("characteristicvaluechanged",onNotify);
+    await nt.startNotifications();
+    enable(true);log("เชื่อมต่อแล้ว");
+  }catch(e){log("ต่อไม่ได้: "+(e&&e.message||e||"ยกเลิกหรือไม่ได้เลือกกล่อง"));}
+};
+$("on").onclick=()=>run("เปิดจอ",[new Uint8Array([5,0,7,1,1])]);
+$("off").onclick=()=>run("ปิดจอ",[new Uint8Array([5,0,7,1,0])]);
+$("br").oninput=e=>$("bv").textContent=e.target.value;
+$("br").onchange=e=>run("ความสว่าง",[new Uint8Array([5,0,4,0x80,+e.target.value])]);
+$("heart").onclick=()=>sendGif(Uint8Array.from(atob(HEART),c=>c.charCodeAt(0)));
+$("file").onchange=async e=>{const f=e.target.files[0];if(f)sendGif(new Uint8Array(await f.arrayBuffer()));e.target.value="";};
+</script></body></html>
